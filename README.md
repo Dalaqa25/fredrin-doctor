@@ -4,9 +4,9 @@ Is your repo ready for parallel [Fredrin](https://fredrin.com) Workers? `fredrin
 from 0 to 100, tells you what to fix, and gives every git worktree its own port and database.
 
 ```sh
-npx fredrin-doctor            # score the current repo
-npx fredrin-doctor init --ci  # write .fredrin/setup.sh, the worktree helper and a CI workflow
-npx fredrin-doctor cleanup --dry-run
+npx github:Dalaqa25/fredrin-doctor            # score the current repo
+npx github:Dalaqa25/fredrin-doctor init --ci  # write .fredrin/setup.sh, the worktree helper and a CI workflow
+npx github:Dalaqa25/fredrin-doctor cleanup --dry-run
 ```
 
 Node 18+, plain ESM, zero dependencies, no build step.
@@ -81,11 +81,10 @@ Databases are never dropped for you. Review, then run:
 
 ## Sample output
 
-From [`reports/`](reports/), run on three public repos (shallow clones, December 2026):
+From [`reports/`](reports/), run on two public starters (shallow clones, December 2026):
 
 | Repo | Score | Top findings |
 |---|---|---|
-| [jaequery/sqrap](https://github.com/jaequery/sqrap) | 58 | no setup.sh, no test command, no CI; AGENTS.md has no test section or worktree notes |
 | [shadcn-ui/taxonomy](https://github.com/shadcn-ui/taxonomy) | 45 | no AGENTS.md, no setup.sh, no tests, no CI |
 | [boxyhq/saas-starter-kit](https://github.com/boxyhq/saas-starter-kit) | 53 | no AGENTS.md or setup.sh; port 4002 pinned in `dev`, `start` and Playwright config |
 
