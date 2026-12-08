@@ -1,0 +1,25 @@
+# https://github.com/boxyhq/saas-starter-kit @ abc9b68 (shallow clone, 2026-12-08)
+
+fredrin-doctor  saas-starter-kit
+stack  Next.js + Prisma (npm)
+
+ ✗ fail  AGENTS.md / CLAUDE.md  no AGENTS.md or CLAUDE.md: every Worker starts blind
+                                fix: npx fredrin-doctor init writes an AGENTS.md with run, test and port sections
+ ✗ fail  Worktree instructions  no agent instructions to tell Workers about worktrees
+                                fix: npx fredrin-doctor init adds a "Parallel worktrees" section
+ ✗ fail  .fredrin/setup.sh      no .fredrin/setup.sh: new worktrees share one port and one database
+                                fix: npx fredrin-doctor init generates one with a locked port registry
+ ✓ pass  .env.example           .env.example is committed (Fredrin copies it to .env in new worktrees)
+ ✓ pass  Env files gitignored   .env and .env*.local are gitignored
+ ! warn  Hardcoded ports / DBs  3 hardcoded ports: parallel dev servers will hit EADDRINUSE
+                                - package.json scripts.dev: port 4002
+                                - package.json scripts.start: port 4002
+                                - playwright.config.ts: localhost:4002
+                                fix: read PORT and DATABASE_URL from the environment; `init` writes per-worktree values to .env.local
+ ✓ pass  Test command           test script: jest
+ ✓ pass  CI checks              GitHub Actions runs on pull requests (1 workflow)
+ ✓ pass  Lockfile               lockfile: package-lock.json
+
+ agent-readiness  53/100  ###########---------  needs work
+ 5 pass, 1 warn, 3 fail
+

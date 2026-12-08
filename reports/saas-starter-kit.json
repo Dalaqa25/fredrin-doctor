@@ -1,0 +1,100 @@
+{
+  "path": "https://github.com/boxyhq/saas-starter-kit",
+  "stack": {
+    "kind": "next",
+    "prisma": true,
+    "packageManager": "npm",
+    "label": "Next.js + Prisma (npm)",
+    "node": true
+  },
+  "score": 53,
+  "grade": "needs work",
+  "checks": [
+    {
+      "id": "agents-file",
+      "title": "AGENTS.md / CLAUDE.md",
+      "weight": 20,
+      "status": "fail",
+      "message": "no AGENTS.md or CLAUDE.md: every Worker starts blind",
+      "fix": "npx fredrin-doctor init writes an AGENTS.md with run, test and port sections",
+      "details": []
+    },
+    {
+      "id": "worktree-instructions",
+      "title": "Worktree instructions",
+      "weight": 5,
+      "status": "fail",
+      "message": "no agent instructions to tell Workers about worktrees",
+      "fix": "npx fredrin-doctor init adds a \"Parallel worktrees\" section",
+      "details": []
+    },
+    {
+      "id": "setup-script",
+      "title": ".fredrin/setup.sh",
+      "weight": 15,
+      "status": "fail",
+      "message": "no .fredrin/setup.sh: new worktrees share one port and one database",
+      "fix": "npx fredrin-doctor init generates one with a locked port registry",
+      "details": []
+    },
+    {
+      "id": "env-example",
+      "title": ".env.example",
+      "weight": 10,
+      "status": "pass",
+      "message": ".env.example is committed (Fredrin copies it to .env in new worktrees)",
+      "fix": null,
+      "details": []
+    },
+    {
+      "id": "gitignore",
+      "title": "Env files gitignored",
+      "weight": 10,
+      "status": "pass",
+      "message": ".env and .env*.local are gitignored",
+      "fix": null,
+      "details": []
+    },
+    {
+      "id": "hardcoded",
+      "title": "Hardcoded ports / DBs",
+      "weight": 15,
+      "status": "warn",
+      "message": "3 hardcoded ports: parallel dev servers will hit EADDRINUSE",
+      "fix": "read PORT and DATABASE_URL from the environment; `init` writes per-worktree values to .env.local",
+      "details": [
+        "package.json scripts.dev: port 4002",
+        "package.json scripts.start: port 4002",
+        "playwright.config.ts: localhost:4002"
+      ]
+    },
+    {
+      "id": "test-script",
+      "title": "Test command",
+      "weight": 10,
+      "status": "pass",
+      "message": "test script: jest",
+      "fix": null,
+      "details": []
+    },
+    {
+      "id": "ci",
+      "title": "CI checks",
+      "weight": 10,
+      "status": "pass",
+      "message": "GitHub Actions runs on pull requests (1 workflow)",
+      "fix": null,
+      "details": []
+    },
+    {
+      "id": "lockfile",
+      "title": "Lockfile",
+      "weight": 5,
+      "status": "pass",
+      "message": "lockfile: package-lock.json",
+      "fix": null,
+      "details": []
+    }
+  ],
+  "commit": "abc9b68"
+}

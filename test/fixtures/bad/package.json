@@ -1,0 +1,11 @@
+{
+  "name": "bad-app",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "next": "15.0.0",
+    "@prisma/client": "6.0.0"
+  }
+}

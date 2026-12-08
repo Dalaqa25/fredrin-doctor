@@ -1,0 +1,29 @@
+{
+  "name": "fredrin-doctor",
+  "version": "0.1.0",
+  "description": "Score a repo's readiness for parallel Fredrin Workers, and give every git worktree its own port and database.",
+  "type": "module",
+  "bin": {
+    "fredrin-doctor": "bin/fredrin-doctor.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "templates"
+  ],
+  "scripts": {
+    "test": "node --test test/doctor.test.js test/ports.test.js test/cleanup.test.js"
+  },
+  "engines": {
+    "node": ">=18.3"
+  },
+  "keywords": [
+    "fredrin",
+    "git-worktree",
+    "agents",
+    "AGENTS.md",
+    "coding-agents",
+    "dev-environment"
+  ],
+  "license": "MIT"
+}

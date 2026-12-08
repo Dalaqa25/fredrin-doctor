@@ -1,0 +1,23 @@
+# https://github.com/shadcn-ui/taxonomy @ 298a885 (shallow clone, 2026-12-08)
+
+fredrin-doctor  taxonomy
+stack  Next.js + Prisma (pnpm)
+
+ ✗ fail  AGENTS.md / CLAUDE.md  no AGENTS.md or CLAUDE.md: every Worker starts blind
+                                fix: npx fredrin-doctor init writes an AGENTS.md with run, test and port sections
+ ✗ fail  Worktree instructions  no agent instructions to tell Workers about worktrees
+                                fix: npx fredrin-doctor init adds a "Parallel worktrees" section
+ ✗ fail  .fredrin/setup.sh      no .fredrin/setup.sh: new worktrees share one port and one database
+                                fix: npx fredrin-doctor init generates one with a locked port registry
+ ✓ pass  .env.example           .env.example is committed (Fredrin copies it to .env in new worktrees)
+ ✓ pass  Env files gitignored   .env and .env*.local are gitignored
+ ✓ pass  Hardcoded ports / DBs  no hardcoded ports or database URLs found
+ ✗ fail  Test command           no test command: a Worker cannot verify its own change
+                                fix: add a "test" script to package.json
+ ! warn  CI checks              no CI: Fredrin's merge-safety score and Fix CI have no checks to use
+                                fix: npx fredrin-doctor init --ci adds a minimal GitHub Actions workflow
+ ✓ pass  Lockfile               lockfile: pnpm-lock.yaml
+
+ agent-readiness  45/100  #########-----------  not ready
+ 4 pass, 1 warn, 4 fail
+
